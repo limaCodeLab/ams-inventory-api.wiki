@@ -14,7 +14,7 @@
   <tr>
     <td>Inventory Management</td>
     <td>inventory_db</td>
-    <td>ats-inventory-mgmt-api</td>
+    <td>ams-inventory-api</td>
   </tr>
   <tr>
     <td>Service Management</td>
