@@ -6,7 +6,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
 
 ## Endpoints and Rules
 
-### Gestão de Itens e Peças
+### _Gestão de Itens e Peças_
 
 #### Cadastro de Itens
 * Endpoint: **`POST /items`** 
@@ -27,7 +27,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
   * Verificação de permissões antes da exclusão.
 
 
-### Controle de Estoque
+### _Controle de Estoque_
 
 #### Entrada de Estoque
 * Endpoint: **`POST /inventory/in`**
@@ -54,7 +54,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
   * Registro detalhado para auditoria.
 
 
-### Níveis de Estoque
+### _Níveis de Estoque_
 
 #### Consulta de Níveis de Estoque
 * Endpoint: **`GET /inventory/levels`**
@@ -69,7 +69,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
   * Notificações para usuários autorizados.
 
 
-### Integração com Serviços de Vendas e Manutenção
+### _Integração com Serviços de Vendas e Manutenção_
 
 #### Reserva de Peças
 * Endpoint: **`POST /inventory/reserve`**
@@ -89,64 +89,29 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
   * Processo de devolução de peças não utilizadas.
   * Ajuste no saldo de estoque e registro de devolução.
 
-5. Relatórios e Auditorias
-Relatórios de Estoque
 
-Endpoint: GET /reports/inventory
-Regras:
-Geração de relatórios de inventário, entradas, saídas, e ajustes.
-Suporte para exportação em formatos como CSV e PDF.
-Auditoria de Movimentações
+### _Gestão de Devoluções e Garantias_
 
-Endpoint: GET /audits/inventory
-Regras:
-Registro detalhado de todas as movimentações de estoque.
-Filtros por data, tipo de movimentação, e usuário.
-6. Permissões e Segurança
-Controle de Acesso
+#### Devolução de Peças Defeituosas
+* Endpoint: **`POST /inventory/returns/defective`**
+* Regras:
+  * Registro e controle de peças devolvidas ao fornecedor por defeito ou garantia.
+  * Ajuste no saldo de estoque e registro da devolução.
 
-Endpoint: POST /users/permissions
-Regras:
-Definição de permissões de acordo com o papel do usuário (administrador, operador de estoque, técnico, etc.).
-Verificação de permissões em cada operação.
-Log de Ações
+#### Troca de Peças
+* Endpoint: **`POST /inventory/returns/exchange`**
+* Regras:
+  * Processo para troca de peças defeituosas ou erradas.
+  * Ajuste no saldo de estoque.
 
-Endpoint: GET /logs/actions
-Regras:
-Registro de todas as ações realizadas na API.
-Detalhamento do usuário, ação, e timestamp.
-7. Integração com Fornecedores
-Pedidos de Compra
 
-Endpoint: POST /orders
-Regras:
-Geração e envio automático de pedidos de compra para fornecedores.
-Notificações e acompanhamento do status do pedido.
-Recebimento de Mercadorias
+### _Histórico de Movimentações_
 
-Endpoint: POST /orders/receive
-Regras:
-Registro de recebimento de mercadorias.
-Verificação de quantidade e qualidade.
-8. Gestão de Devoluções e Garantias
-Devolução de Peças Defeituosas
-
-Endpoint: POST /returns/defective
-Regras:
-Registro e controle de peças devolvidas ao fornecedor por defeito ou garantia.
-Ajuste no saldo de estoque e registro da devolução.
-Troca de Peças
-
-Endpoint: POST /returns/exchange
-Regras:
-Processo para troca de peças defeituosas ou erradas.
-Ajuste no saldo de estoque.
-9. Histórico de Movimentações
-Registro Detalhado
-Endpoint: GET /inventory/history/{item_id}
-Regras:
-Manutenção de um histórico detalhado de todas as movimentações de estoque por item.
-Ferramenta de busca para consulta rápida.
+#### Registro Detalhado
+* Endpoint: **`GET /inventory/history/{item_id}`**
+* Regras:
+  * Manutenção de um histórico detalhado de todas as movimentações de estoque por item.
+  * Ferramenta de busca para consulta rápida.
 
 ## How to test
 
