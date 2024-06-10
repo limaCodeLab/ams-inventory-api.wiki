@@ -11,7 +11,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
 #### Cadastro de Itens
 * Endpoint: **`POST /items`** 
 * Regras:
-  * Cada item deve possuir um código único (SKU), nome, descrição, fornecedor, categoria, preço de custo, preço de venda, quantidade em estoque, e local de armazenamento.
+  * Cada item deve possuir um código único, nome, descrição, fornecedor, categoria, preço de custo, preço de venda, quantidade em estoque, e local de armazenamento.
   * Validação para evitar duplicação de código único.
 
 #### Atualização de Itens
