@@ -7,31 +7,32 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
 ## Endpoints and Rules
 
 ### Gestão de Itens e Peças
+
 #### Cadastro de Itens
+* Endpoint: **`POST /items`** 
+* Regras:
+  * Cada item deve possuir um código único (SKU), nome, descrição, fornecedor, categoria, preço de custo, preço de venda, quantidade em estoque, e local de armazenamento.
+  * Validação para evitar duplicação de código único.
 
-Endpoint: POST /items
-Regras:
-Cada item deve possuir um código único (SKU), nome, descrição, fornecedor, categoria, preço de custo, preço de venda, quantidade em estoque, e local de armazenamento.
-Validação para evitar duplicação de código único.
-Atualização de Itens
+#### Atualização de Itens
+* Endpoint: **`PUT /items/{item_id}`**
+* Regras:
+  * Apenas usuários com permissão administrativa podem atualizar itens.
+  * Verificação de existência do item antes da atualização.
 
-Endpoint: PUT /items/{item_id}
-Regras:
-Apenas usuários com permissão administrativa podem atualizar itens.
-Verificação de existência do item antes da atualização.
-Exclusão de Itens
+#### Exclusão de Itens
+* Endpoint: **`DELETE /items/{item_id}`**
+* Regras:
+  * Itens só podem ser excluídos se não houver movimentações pendentes ou registros de movimentação.
+  * Verificação de permissões antes da exclusão.
 
-Endpoint: DELETE /items/{item_id}
-Regras:
-Itens só podem ser excluídos se não houver movimentações pendentes ou registros de movimentação.
-Verificação de permissões antes da exclusão.
-2. Controle de Estoque
-Entrada de Estoque
+### Controle de Estoque
 
-Endpoint: POST /inventory/in
-Regras:
-Registro deve incluir data de entrada, quantidade, preço de compra, e fornecedor.
-Atualização automática do saldo de estoque.
+#### Entrada de Estoque
+* Endpoint: **`POST /inventory/in`**
+* Regras:
+  * Registro deve incluir data de entrada, quantidade, preço de compra, e fornecedor.
+  * Atualização automática do saldo de estoque.
 Saída de Estoque
 
 Endpoint: POST /inventory/out
