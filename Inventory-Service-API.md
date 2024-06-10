@@ -26,6 +26,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
   * Itens só podem ser excluídos se não houver movimentações pendentes ou registros de movimentação.
   * Verificação de permissões antes da exclusão.
 
+
 ### Controle de Estoque
 
 #### Entrada de Estoque
@@ -33,56 +34,61 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
 * Regras:
   * Registro deve incluir data de entrada, quantidade, preço de compra, e fornecedor.
   * Atualização automática do saldo de estoque.
-Saída de Estoque
 
-Endpoint: POST /inventory/out
-Regras:
-Registro deve incluir data de saída, quantidade, preço de venda, e o serviço associado.
-Redução automática do saldo de estoque.
-Movimentação Interna
+#### Saída de Estoque
+* Endpoint: **`POST /inventory/out`**
+* Regras:
+  * Registro deve incluir data de saída, quantidade, preço de venda, e o serviço associado.
+  * Redução automática do saldo de estoque.
 
-Endpoint: POST /inventory/transfer
-Regras:
-Registro de transferência entre locais de armazenamento deve incluir data, origem, e destino.
-Atualização dos saldos nos locais de origem e destino.
-Ajuste de Estoque
+#### Movimentação Interna
+* Endpoint: **`POST /inventory/transfer`**
+* Regras:
+  * Registro de transferência entre locais de armazenamento deve incluir data, origem, e destino.
+  * Atualização dos saldos nos locais de origem e destino.
 
-Endpoint: POST /inventory/adjust
-Regras:
-Ajustes manuais devem incluir motivo, data, e quantidade ajustada.
-Registro detalhado para auditoria.
-3. Níveis de Estoque
-Consulta de Níveis de Estoque
+#### Ajuste de Estoque
+* Endpoint: **`POST /inventory/adjust`**
+* Regras:
+  * Ajustes manuais devem incluir motivo, data, e quantidade ajustada.
+  * Registro detalhado para auditoria.
 
-Endpoint: GET /inventory/levels
-Regras:
-Retornar níveis atuais, mínimos e máximos de cada item.
-Suporte para filtros por categoria e localização.
-Reabastecimento Automático
 
-Endpoint: POST /inventory/replenish
-Regras:
-Geração de pedidos de reabastecimento ao atingir o nível mínimo.
-Notificações para usuários autorizados.
-4. Integração com Serviços de Vendas e Manutenção
-Reserva de Peças
+### Níveis de Estoque
 
-Endpoint: POST /inventory/reserve
-Regras:
-Reservar peças para serviços agendados.
-Atualização do saldo de estoque reservado.
-Baixa Automática
+#### Consulta de Níveis de Estoque
+* Endpoint: **`GET /inventory/levels`**
+* Regras:
+  * Retornar níveis atuais, mínimos e máximos de cada item.
+  * Suporte para filtros por categoria e localização.
 
-Endpoint: POST /inventory/consume
-Regras:
-Baixa automática do estoque ao concluir um serviço.
-Atualização do saldo disponível.
-Devolução
+#### Reabastecimento Automático
+* Endpoint: **`POST /inventory/replenish`**
+* Regras:
+  * Geração de pedidos de reabastecimento ao atingir o nível mínimo.
+  * Notificações para usuários autorizados.
 
-Endpoint: POST /inventory/return
-Regras:
-Processo de devolução de peças não utilizadas.
-Ajuste no saldo de estoque e registro de devolução.
+
+### Integração com Serviços de Vendas e Manutenção
+
+#### Reserva de Peças
+* Endpoint: **`POST /inventory/reserve`**
+* Regras:
+  * Reservar peças para serviços agendados.
+  * Atualização do saldo de estoque reservado.
+
+#### Baixa Automática
+* Endpoint: **`POST /inventory/consume`**
+* Regras:
+  * Baixa automática do estoque ao concluir um serviço.
+  * Atualização do saldo disponível.
+
+#### Devolução
+* Endpoint: **`POST /inventory/return`**
+* Regras:
+  * Processo de devolução de peças não utilizadas.
+  * Ajuste no saldo de estoque e registro de devolução.
+
 5. Relatórios e Auditorias
 Relatórios de Estoque
 
