@@ -9,7 +9,7 @@ O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e
 ### _Gestão de Itens e Peças_
 
 #### Cadastro de Itens :white_check_mark:
-* Endpoint: **`POST /items`**
+* Endpoint: **`POST /items/register`**
 * Regras:
   * Cada item deve possuir um código único, nome, descrição, fornecedor, categoria, preço de custo, preço de venda, quantidade em estoque, e local de armazenamento. :white_check_mark:
   * Validação para evitar duplicação de código único(id Key). :white_check_mark:
