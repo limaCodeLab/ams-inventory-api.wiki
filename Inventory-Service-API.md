@@ -2,6 +2,8 @@
 
 O serviço com foco no gerenciemnto do estoque de todas as peças, ferramentas e materiais essenciais para a operação da empresa. Implementado como um microsserviço, ele controla o cadastro, entradas, saídas e movimentações internas dos itens, possibilitando que os itens necessários estejam sempre disponíveis. Com funcionalidades como reabastecimento automático e reserva de itens para serviços agendados, o serviço de estoque foca em otimizar a gestão e a eficiência da empresa.
 
+Service endpoint: **`/inventory/api`**
+
 ***
 
 ## Endpoints and Rules
