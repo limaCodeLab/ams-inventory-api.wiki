@@ -68,6 +68,44 @@ Caso o estoque minimo seja atingido na remoção um alerta deve ser apresentado
 * Categorias não podem ser removidas se estiverem associadas a produtos. Nesse caso, deve-se remover a associação dos produtos com a categoria antes de permitir a remoção.
 * A remoção de categorias deve registrar a data e hora para fins de auditoria.
 
-### 
+### _Validação de Dados para Categorias_
+* Todos os campos obrigatórios para categorias devem ser validados no momento da criação e atualização (e.g., nome).
+* Dados inválidos ou incorretos devem resultar em mensagens de erro claras e específicas.
 
+### _Associar Produtos a Categorias_
+* A API deve permitir adicionar, remover e listar as categorias associadas a um produto.
+* A associação deve ser atualizada imediatamente após qualquer modificação.
 
+### _Consultar Produtos por Categoria_
+* Deve ser possível consultar produtos filtrados por uma ou mais categorias.
+* A consulta deve retornar todos os produtos que pertencem à categoria especificada, com informações completas do produto.
+
+### _Integridade de Dados para Categorias_
+* O sistema deve garantir que as associações entre produtos e categorias sejam mantidas corretamente e que a integridade dos dados seja preservada durante as operações de atualização e remoção.
+
+### _Segurança e Autorização para Categorias_
+* Apenas usuários autorizados devem poder criar, atualizar e remover categorias.
+* Acesso para consultar categorias pode ser mais amplo, mas operações de modificação devem ser restritas a usuários autenticados e autorizados.
+
+# **Fornecedores**
+
+### _Cadastro de Fornecedores_
+* Cada fornecedor deve ter um identificador único (ID).
+* O nome do fornecedor deve ser único dentro do sistema.
+* A descrição do fornecedor é opcional, mas se fornecida, deve ser uma String.
+* Dados Obrigatórios: Nome, CNPJ (ou equivalente), endereço, informações de contato, condições de pagamento e categorias de produtos fornecidos.
+
+### _Atribuição de Fornecedores as Categorias e Produtos_
+* Cada fornecedor deve ser associado a uma lista de uma ou mais categorias.
+* A associação entre produtos e categorias deve ser armazenada de forma que permita múltiplas categorias para um único produto.
+* Produtos Associados: Cada fornecedor pode ser associado a um ou mais produtos com parâmetros como preço unitário, condições de compra, prazos de entrega e quantidades disponíveis.
+* Multifornecedores: Um produto pode ter múltiplos fornecedores, com a opção de definir um fornecedor principal e secundários.
+
+### _Atualização de Fornecedores_
+* Atualização e Inativação: Possibilidade de atualizar informações e marcar fornecedores como inativos, sem removê-los do histórico.
+
+### _Condições de Fornecimento_
+* Condições de Pagamento: Possibilidade de definir condições de pagamento diferenciadas, como à vista, a prazo, com desconto para antecipação.
+
+### _Gestão de Catálogo e Disponibilidade_
+* Atualização de Catálogo: Sistema para que fornecedores atualizem automaticamente informações como disponibilidade de estoque e variações de preço.
