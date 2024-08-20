@@ -1,4 +1,4 @@
-# Welcome to the inventory API wiki!
+# Seja bem vindo(a) a Wiki do serviço **Inventory API**
 
 O serviço Inventory é uma API RESTful desenvolvida para facilitar o gerenciamento de estoque. Ele oferece as seguintes funcionalidades:
 
