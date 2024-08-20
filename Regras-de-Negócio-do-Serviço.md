@@ -1,5 +1,7 @@
 # **Produtos**
+
 ### _Cadastro de Produtos_
+* Cada produto deve ter um identificador único (ID).
 * A quantidade inicial do produto deve ser um valor não negativo
 * O preço do produto deve ser um double e não poder ser zero nem negativo
 * Nível mínimo de estoque deve ter seu valor inicial igual a 1, não pode ser zero ou negativo.
