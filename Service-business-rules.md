@@ -1,32 +1,73 @@
-# Produtos
-### Cadastro 
+# **Produtos**
+### _Cadastro de Produtos_
 * A quantidade inicial do produto deve ser um valor não negativo
 * O preço do produto deve ser um double e não poder ser zero nem negativo
 * Nível mínimo de estoque deve ter seu valor inicial igual a 1, não pode ser zero ou negativo.
 * Nível máximo de estoque deve ser maior ou igual ao nível mínimo de estoque.
 * O produto pode ter uma descrição opcional.
 
-### Atualização de Quantidade:
+### _Atualização de Quantidade_
 * A quantidade de um produto deve ser atualizada com base em transações de entrada e saída.
 * A quantidade não pode ser negativa. Se uma tentativa de atualização resultar em quantidade negativa, deve ser gerada uma exceção.
 * As atualizações devem ser registradas com a data e hora para fins de auditoria.
 
-### Consultas de Produtos
+### _Consultas de Produtos_
 * Deve ser possível consultar um produto pelo ID.
 * Deve ser possível consultar produtos pelo nome.
 * A consulta deve retornar informações completas do produto, incluindo ID, nome, quantidade, preço, descrição, categoria e fornecedor.
 
-### Remoção de Produtos
+### _Remoção de Produtos_
+Produtos não podem ser removidos se a quantidade em estoque for menor que zero ou no estoque tiver um quantidade a menos que a solicitada. Menssagem informando a quantidade atual é apresentada na exceção.
+A remoção de produtos deve registrar a data e hora para fins de auditoria.
+Caso o estoque minimo seja atingido na remoção um alerta deve ser apresentado
 
-### Transações de Entrada e Saída
-### Validação de Dados
+### _Transações de Entrada e Saída_
+* A entrada de produtos deve aumentar a quantidade disponível no estoque.
+* A saída de produtos deve diminuir a quantidade disponível no estoque, respeitando a regra de que a quantidade não pode ser negativa.
+* Cada transação deve ser registrada com um identificador único, tipo de transação (entrada ou saída), quantidade e data/hora.
+
+### _Validação de Dados_
 * Todos os campos obrigatórios devem ser validados no momento da criação e atualização.
 * Dados inválidos ou incorretos devem resultar em mensagens de erro claras e específicas.
-### Desempenho e Escalabilidade
-### Segurança e Autorização
-### Auditoria e Logs
-### Integridade de Dados
 
+### _Desempenho e Escalabilidade_
+* O serviço deve ser capaz de lidar com um número razoável de requisições simultâneas sem degradação significativa do desempenho.
+* Consultas devem ser otimizadas para retornar resultados rapidamente, especialmente quando lidam com grandes volumes de dados.
 
-# Categorias
+### _Segurança e Autorização_
+* Apenas usuários autorizados devem poder realizar operações de criação, atualização e exclusão de produtos.
+* Operações de leitura podem ser acessíveis a todos os usuários autenticados.
+
+### _Auditoria e Logs_
+* Todas as operações de criação, atualização, remoção e transações devem ser registradas em logs para auditoria.
+* Logs devem incluir detalhes sobre a operação, o usuário que a executou e a data/hora.
+
+### _Integridade de Dados_
+* O serviço deve garantir que as operações de entrada e saída mantenham a integridade do estoque, assegurando que a quantidade em estoque reflita com precisão todas as transações realizadas.
+
+# **Categorias**
+### _Cadastro de Categorias_
+* Cada categoria deve ter um identificador único (ID).
+* O nome da categoria deve ser único dentro do sistema.
+* A descrição da categoria é opcional, mas se fornecida, deve ser uma String.
+
+### _Atribuição de Categorias aos Produtos_
+* Cada produto deve ser associado a uma ou mais categorias.
+* A associação entre produtos e categorias deve ser armazenada de forma que permita múltiplas categorias para um único produto.
+
+### _Consultas de Categorias_
+* Deve ser possível consultar uma categoria pelo ID.
+* Deve ser possível consultar categorias pelo nome.
+* A consulta deve retornar informações completas da categoria, incluindo ID, nome e descrição.
+
+### _Atualização de Categorias_
+* O nome e a descrição de uma categoria podem ser atualizados.
+* Atualizações no nome de uma categoria devem garantir que o novo nome seja único dentro do sistema.
+
+### _Remoção de Categorias_
+* Categorias não podem ser removidas se estiverem associadas a produtos. Nesse caso, deve-se remover a associação dos produtos com a categoria antes de permitir a remoção.
+* A remoção de categorias deve registrar a data e hora para fins de auditoria.
+
+### 
+
 
