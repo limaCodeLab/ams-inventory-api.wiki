@@ -2,12 +2,16 @@
 
 ### _Cadastro de Produtos_
 * Cada produto deve ter um identificador único (ID).
-* Cada produto deve ter os name, description, supplier, category, status, unitPrice, minimalStockLevel, maximumStockLevel, dateCreated.
+* Cada produto deve ter name, description, supplier, category, status, unitPrice, quantityOnHand, minimalStockLevel, maximumStockLevel, dateCreated(AutoCreated).
+* Atributos obrigatórios name, supplier, category, unitPrice, minimalStockLevel, quantityOnHand, maximumStockLevel.
+* Atributos opcionais description.
+* O nome do produto não pode ser nulo ou vazio ou deve ser informado
+* Nome deve ter entre 3 e 100 caracteres
+* Valor unitário deve ser maior que zero, não nulo,
+* Quantidade em estoque deve ser maior que zero e não nulo.
 * A quantidade inicial do produto deve ser um valor não negativo
-* O preço do produto deve ser um double e não poder ser zero nem negativo
 * Nível mínimo de estoque deve ter seu valor inicial igual a 1, não pode ser zero ou negativo.
 * Nível máximo de estoque deve ser maior ou igual ao nível mínimo de estoque.
-* O produto pode ter uma descrição opcional.
 
 ### _Atualização de Quantidade_
 * A quantidade de um produto deve ser atualizada com base em transações de entrada e saída.
